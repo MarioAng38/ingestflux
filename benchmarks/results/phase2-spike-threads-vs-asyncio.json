@@ -1,0 +1,141 @@
+{
+  "command": [
+    "benchmarks\\spike_threads_vs_asyncio.py",
+    "--records",
+    "1000",
+    "--latency-ms",
+    "0",
+    "10",
+    "--concurrency",
+    "1",
+    "16",
+    "64",
+    "--repeats",
+    "3",
+    "--output",
+    "benchmarks\\results\\phase2-spike-threads-vs-asyncio.json"
+  ],
+  "python": "3.13.3",
+  "results": [
+    {
+      "latency_ms": 0.0,
+      "concurrency": 1,
+      "model": "asyncio+aiohttp",
+      "repeats": 3,
+      "wall_s_median": 0.423,
+      "wall_s_min": 0.419,
+      "wall_s_max": 0.45,
+      "client_cpu_s_median": 0.234
+    },
+    {
+      "latency_ms": 0.0,
+      "concurrency": 1,
+      "model": "threads+http.client",
+      "repeats": 3,
+      "wall_s_median": 0.398,
+      "wall_s_min": 0.396,
+      "wall_s_max": 0.433,
+      "client_cpu_s_median": 0.203
+    },
+    {
+      "latency_ms": 0.0,
+      "concurrency": 16,
+      "model": "asyncio+aiohttp",
+      "repeats": 3,
+      "wall_s_median": 0.183,
+      "wall_s_min": 0.182,
+      "wall_s_max": 0.191,
+      "client_cpu_s_median": 0.188
+    },
+    {
+      "latency_ms": 0.0,
+      "concurrency": 16,
+      "model": "threads+http.client",
+      "repeats": 3,
+      "wall_s_median": 0.198,
+      "wall_s_min": 0.193,
+      "wall_s_max": 0.207,
+      "client_cpu_s_median": 0.219
+    },
+    {
+      "latency_ms": 0.0,
+      "concurrency": 64,
+      "model": "asyncio+aiohttp",
+      "repeats": 3,
+      "wall_s_median": 0.185,
+      "wall_s_min": 0.185,
+      "wall_s_max": 0.186,
+      "client_cpu_s_median": 0.172
+    },
+    {
+      "latency_ms": 0.0,
+      "concurrency": 64,
+      "model": "threads+http.client",
+      "repeats": 3,
+      "wall_s_median": 0.208,
+      "wall_s_min": 0.207,
+      "wall_s_max": 0.226,
+      "client_cpu_s_median": 0.281
+    },
+    {
+      "latency_ms": 10.0,
+      "concurrency": 1,
+      "model": "asyncio+aiohttp",
+      "repeats": 3,
+      "wall_s_median": 22.967,
+      "wall_s_min": 22.94,
+      "wall_s_max": 23.014,
+      "client_cpu_s_median": 0.797
+    },
+    {
+      "latency_ms": 10.0,
+      "concurrency": 1,
+      "model": "threads+http.client",
+      "repeats": 3,
+      "wall_s_median": 22.857,
+      "wall_s_min": 22.82,
+      "wall_s_max": 22.864,
+      "client_cpu_s_median": 0.656
+    },
+    {
+      "latency_ms": 10.0,
+      "concurrency": 16,
+      "model": "asyncio+aiohttp",
+      "repeats": 3,
+      "wall_s_median": 1.551,
+      "wall_s_min": 1.515,
+      "wall_s_max": 1.555,
+      "client_cpu_s_median": 0.297
+    },
+    {
+      "latency_ms": 10.0,
+      "concurrency": 16,
+      "model": "threads+http.client",
+      "repeats": 3,
+      "wall_s_median": 1.544,
+      "wall_s_min": 1.537,
+      "wall_s_max": 1.566,
+      "client_cpu_s_median": 0.406
+    },
+    {
+      "latency_ms": 10.0,
+      "concurrency": 64,
+      "model": "asyncio+aiohttp",
+      "repeats": 3,
+      "wall_s_median": 0.403,
+      "wall_s_min": 0.397,
+      "wall_s_max": 0.404,
+      "client_cpu_s_median": 0.172
+    },
+    {
+      "latency_ms": 10.0,
+      "concurrency": 64,
+      "model": "threads+http.client",
+      "repeats": 3,
+      "wall_s_median": 0.397,
+      "wall_s_min": 0.392,
+      "wall_s_max": 0.408,
+      "client_cpu_s_median": 0.234
+    }
+  ]
+}

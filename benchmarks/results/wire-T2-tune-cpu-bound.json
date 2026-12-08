@@ -1,0 +1,5106 @@
+{
+  "environment": {
+    "timestamp": "2026-12-05T11:50:32+00:00",
+    "os": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 20,
+    "python": "3.13.3",
+    "implementation": "CPython",
+    "hyperfetch": "0.1.0.dev0",
+    "aiohttp": "3.14.5",
+    "generator_version": "1",
+    "note": "client and simulator share one machine over loopback; latency is simulated"
+  },
+  "command": [
+    "run_tuning.py",
+    "--grpc",
+    "--label",
+    "tune-cpu-bound",
+    "--records",
+    "10000",
+    "--latency-ms",
+    "0",
+    "--output",
+    "results\\wire-T2-tune-cpu-bound.json"
+  ],
+  "scenario": {
+    "label": "tune-cpu-bound",
+    "records": 10000,
+    "latency_ms": 0.0,
+    "sim_args": ""
+  },
+  "tune": {
+    "exit_code": 0,
+    "chosen_wire": "json",
+    "wire_candidates": [
+      {
+        "wire": "json",
+        "concurrency": 4,
+        "records_per_trial": 200,
+        "records_per_s": 2903.0950000000003,
+        "wire_bytes_per_record": 728.7,
+        "client_cpu_s": 0.0547,
+        "failures": 0,
+        "retry_rate": 0.0,
+        "requests": 802,
+        "errors": []
+      },
+      {
+        "wire": "json-gzip",
+        "concurrency": 4,
+        "records_per_trial": 200,
+        "records_per_s": 2684.09,
+        "wire_bytes_per_record": 403.0,
+        "client_cpu_s": 0.0703,
+        "failures": 0,
+        "retry_rate": 0.0,
+        "requests": 802,
+        "errors": []
+      },
+      {
+        "wire": "grpc",
+        "concurrency": 4,
+        "records_per_trial": 200,
+        "records_per_s": 1465.7849999999999,
+        "wire_bytes_per_record": 415.7,
+        "client_cpu_s": 0.1016,
+        "failures": 0,
+        "retry_rate": 0.0,
+        "requests": 802,
+        "errors": []
+      }
+    ],
+    "seconds": 1.54,
+    "chosen": 4,
+    "server_requests": 5614,
+    "server_rejected": 0,
+    "server_throttled": 0,
+    "candidates": [
+      {
+        "concurrency": 1,
+        "records_per_trial": 200,
+        "records_per_s": 1593.605,
+        "failures": 0,
+        "retry_rate": 0.0,
+        "requests": 802,
+        "errors": []
+      },
+      {
+        "concurrency": 2,
+        "records_per_trial": 200,
+        "records_per_s": 2670.46,
+        "failures": 0,
+        "retry_rate": 0.0,
+        "requests": 802,
+        "errors": []
+      },
+      {
+        "concurrency": 4,
+        "records_per_trial": 200,
+        "records_per_s": 2888.745,
+        "failures": 0,
+        "retry_rate": 0.0,
+        "requests": 802,
+        "errors": []
+      },
+      {
+        "concurrency": 8,
+        "records_per_trial": 200,
+        "records_per_s": 3022.1949999999997,
+        "failures": 0,
+        "retry_rate": 0.0,
+        "requests": 802,
+        "errors": []
+      }
+    ]
+  },
+  "exports": {
+    "tuned-c4-json": {
+      "summary": {
+        "repeats": 3,
+        "valid_runs": 3,
+        "engine_wall_seconds_median": 3.1862,
+        "engine_wall_seconds_min": 3.1548,
+        "engine_wall_seconds_max": 3.1941,
+        "records_per_second_median": 3138.5,
+        "requests_per_record": 2.002,
+        "retries_median": 0,
+        "resource_requests_median": 10000,
+        "aimd_final_limit_median": 0,
+        "server_peak_inflight_max": 1,
+        "peak_rss_mib_median": 46.8,
+        "wire_bytes_per_record_median": 618.6,
+        "client_cpu_s_median": 2.906,
+        "server_cpu_s_median": 2.6406
+      },
+      "runs": [
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 3.1941,
+          "process_wall_seconds": 3.5079,
+          "client_requests": {
+            "list": 20,
+            "detail": 10000,
+            "resource": 10000,
+            "total": 20020
+          },
+          "server_requests": {
+            "list": 20,
+            "total": 20020,
+            "detail": 10000,
+            "resource": 10000
+          },
+          "server_peak_inflight": 1,
+          "server_rejected": 0,
+          "server_injected_delay": {
+            "configured_ms": 0.0,
+            "count": 0,
+            "mean_ms": null,
+            "max_ms": 0.0
+          },
+          "retries": 0,
+          "bytes_received": 6185644,
+          "output_bytes": 2987781,
+          "output_sha256": "0f20a8da1f2b06a5205245f45bc8d5f3673bef54cf5b2212ffeca1b76257073e",
+          "output_rows": 10000,
+          "peak_rss_bytes": 49041408,
+          "peaks": {
+            "http_inflight": 5,
+            "window": 16,
+            "limiter_active": 4
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 10000,
+              "mean_ms": 0.593,
+              "p50_ms": 0.548,
+              "p90_ms": 0.602,
+              "p99_ms": 3.045,
+              "max_ms": 15.467
+            },
+            "list": {
+              "count": 20,
+              "mean_ms": 10.742,
+              "p50_ms": 10.512,
+              "p90_ms": 11.563,
+              "p99_ms": 14.705,
+              "max_ms": 14.705
+            },
+            "resource": {
+              "count": 10000,
+              "mean_ms": 0.536,
+              "p50_ms": 0.498,
+              "p90_ms": 0.602,
+              "p99_ms": 1.562,
+              "max_ms": 15.442
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 10000,
+              "mean_ms": 0.343,
+              "p50_ms": 0.174,
+              "p90_ms": 0.309,
+              "p99_ms": 7.18,
+              "max_ms": 15.38
+            },
+            "scheduler_wait": {
+              "count": 10000,
+              "mean_ms": 3.271,
+              "p50_ms": 3.045,
+              "p90_ms": 3.684,
+              "p99_ms": 13.991,
+              "max_ms": 18.433
+            },
+            "writer_batch": {
+              "count": 40,
+              "mean_ms": 6.307,
+              "p50_ms": 6.527,
+              "p90_ms": 7.18,
+              "p99_ms": 9.436,
+              "max_ms": 9.436
+            }
+          },
+          "consistency": "snapshot_verified",
+          "incremental": {
+            "status": "cold: no previous generation",
+            "remote_fetched": 10000,
+            "cache_reused": 0,
+            "cache_miss": 0,
+            "cache_revision_changed": 0,
+            "cache_dependency_changed": 0,
+            "cache_unverifiable": 0
+          },
+          "server_throttled": 0,
+          "wire": {
+            "format": "json",
+            "decision": "json: source.wire = json"
+          },
+          "client_wire_bytes": 6185644,
+          "server_wire_bytes": 6185644,
+          "client_cpu_s": 2.906,
+          "server_cpu_s": 2.7656,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 0,
+            "increases": 0,
+            "same_event_ignored": 0,
+            "final_limit": null,
+            "min_limit_seen": null,
+            "max_limit_seen": null,
+            "events": []
+          },
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 3.1862,
+          "process_wall_seconds": 3.4965,
+          "client_requests": {
+            "list": 20,
+            "detail": 10000,
+            "resource": 10000,
+            "total": 20020
+          },
+          "server_requests": {
+            "list": 20,
+            "total": 20020,
+            "detail": 10000,
+            "resource": 10000
+          },
+          "server_peak_inflight": 1,
+          "server_rejected": 0,
+          "server_injected_delay": {
+            "configured_ms": 0.0,
+            "count": 0,
+            "mean_ms": null,
+            "max_ms": 0.0
+          },
+          "retries": 0,
+          "bytes_received": 6185644,
+          "output_bytes": 2987781,
+          "output_sha256": "0f20a8da1f2b06a5205245f45bc8d5f3673bef54cf5b2212ffeca1b76257073e",
+          "output_rows": 10000,
+          "peak_rss_bytes": 49475584,
+          "peaks": {
+            "http_inflight": 5,
+            "window": 16,
+            "limiter_active": 4
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 10000,
+              "mean_ms": 0.592,
+              "p50_ms": 0.548,
+              "p90_ms": 0.602,
+              "p99_ms": 3.045,
+              "max_ms": 11.542
+            },
+            "list": {
+              "count": 20,
+              "mean_ms": 10.458,
+              "p50_ms": 10.512,
+              "p90_ms": 11.563,
+              "p99_ms": 11.745,
+              "max_ms": 11.745
+            },
+            "resource": {
+              "count": 10000,
+              "mean_ms": 0.534,
+              "p50_ms": 0.498,
+              "p90_ms": 0.602,
+              "p99_ms": 1.719,
+              "max_ms": 11.564
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 10000,
+              "mean_ms": 0.35,
+              "p50_ms": 0.174,
+              "p90_ms": 0.309,
+              "p99_ms": 7.18,
+              "max_ms": 11.745
+            },
+            "scheduler_wait": {
+              "count": 10000,
+              "mean_ms": 3.255,
+              "p50_ms": 3.045,
+              "p90_ms": 3.684,
+              "p99_ms": 13.991,
+              "max_ms": 14.518
+            },
+            "writer_batch": {
+              "count": 40,
+              "mean_ms": 6.49,
+              "p50_ms": 7.18,
+              "p90_ms": 7.18,
+              "p99_ms": 10.059,
+              "max_ms": 10.059
+            }
+          },
+          "consistency": "snapshot_verified",
+          "incremental": {
+            "status": "cold: no previous generation",
+            "remote_fetched": 10000,
+            "cache_reused": 0,
+            "cache_miss": 0,
+            "cache_revision_changed": 0,
+            "cache_dependency_changed": 0,
+            "cache_unverifiable": 0
+          },
+          "server_throttled": 0,
+          "wire": {
+            "format": "json",
+            "decision": "json: source.wire = json"
+          },
+          "client_wire_bytes": 6185644,
+          "server_wire_bytes": 6185644,
+          "client_cpu_s": 2.953,
+          "server_cpu_s": 2.6406,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 0,
+            "increases": 0,
+            "same_event_ignored": 0,
+            "final_limit": null,
+            "min_limit_seen": null,
+            "max_limit_seen": null,
+            "events": []
+          },
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 3.1548,
+          "process_wall_seconds": 3.4706,
+          "client_requests": {
+            "list": 20,
+            "detail": 10000,
+            "resource": 10000,
+            "total": 20020
+          },
+          "server_requests": {
+            "list": 20,
+            "total": 20020,
+            "detail": 10000,
+            "resource": 10000
+          },
+          "server_peak_inflight": 1,
+          "server_rejected": 0,
+          "server_injected_delay": {
+            "configured_ms": 0.0,
+            "count": 0,
+            "mean_ms": null,
+            "max_ms": 0.0
+          },
+          "retries": 0,
+          "bytes_received": 6185644,
+          "output_bytes": 2987781,
+          "output_sha256": "0f20a8da1f2b06a5205245f45bc8d5f3673bef54cf5b2212ffeca1b76257073e",
+          "output_rows": 10000,
+          "peak_rss_bytes": 49037312,
+          "peaks": {
+            "http_inflight": 5,
+            "window": 16,
+            "limiter_active": 4
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 10000,
+              "mean_ms": 0.588,
+              "p50_ms": 0.548,
+              "p90_ms": 0.602,
+              "p99_ms": 3.045,
+              "max_ms": 11.439
+            },
+            "list": {
+              "count": 20,
+              "mean_ms": 10.412,
+              "p50_ms": 10.512,
+              "p90_ms": 11.563,
+              "p99_ms": 11.594,
+              "max_ms": 11.594
+            },
+            "resource": {
+              "count": 10000,
+              "mean_ms": 0.529,
+              "p50_ms": 0.498,
+              "p90_ms": 0.602,
+              "p99_ms": 1.291,
+              "max_ms": 11.446
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 10000,
+              "mean_ms": 0.345,
+              "p50_ms": 0.174,
+              "p90_ms": 0.309,
+              "p99_ms": 6.527,
+              "max_ms": 11.885
+            },
+            "scheduler_wait": {
+              "count": 10000,
+              "mean_ms": 3.234,
+              "p50_ms": 3.045,
+              "p90_ms": 3.684,
+              "p99_ms": 13.991,
+              "max_ms": 14.441
+            },
+            "writer_batch": {
+              "count": 40,
+              "mean_ms": 6.366,
+              "p50_ms": 6.527,
+              "p90_ms": 7.18,
+              "p99_ms": 10.175,
+              "max_ms": 10.175
+            }
+          },
+          "consistency": "snapshot_verified",
+          "incremental": {
+            "status": "cold: no previous generation",
+            "remote_fetched": 10000,
+            "cache_reused": 0,
+            "cache_miss": 0,
+            "cache_revision_changed": 0,
+            "cache_dependency_changed": 0,
+            "cache_unverifiable": 0
+          },
+          "server_throttled": 0,
+          "wire": {
+            "format": "json",
+            "decision": "json: source.wire = json"
+          },
+          "client_wire_bytes": 6185644,
+          "server_wire_bytes": 6185644,
+          "client_cpu_s": 2.812,
+          "server_cpu_s": 2.5312,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 0,
+            "increases": 0,
+            "same_event_ignored": 0,
+            "final_limit": null,
+            "min_limit_seen": null,
+            "max_limit_seen": null,
+            "events": []
+          },
+          "valid": true
+        }
+      ]
+    },
+    "AIMD-json": {
+      "summary": {
+        "repeats": 3,
+        "valid_runs": 3,
+        "engine_wall_seconds_median": 2.6132,
+        "engine_wall_seconds_min": 2.5843,
+        "engine_wall_seconds_max": 2.6341,
+        "records_per_second_median": 3826.7,
+        "requests_per_record": 2.002,
+        "retries_median": 0,
+        "resource_requests_median": 10000,
+        "aimd_final_limit_median": 64,
+        "server_peak_inflight_max": 1,
+        "peak_rss_mib_median": 52.1,
+        "wire_bytes_per_record_median": 618.6,
+        "client_cpu_s_median": 2.469,
+        "server_cpu_s_median": 2.25
+      },
+      "runs": [
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 2.5843,
+          "process_wall_seconds": 2.9102,
+          "client_requests": {
+            "list": 20,
+            "detail": 10000,
+            "resource": 10000,
+            "total": 20020
+          },
+          "server_requests": {
+            "list": 20,
+            "total": 20020,
+            "detail": 10000,
+            "resource": 10000
+          },
+          "server_peak_inflight": 1,
+          "server_rejected": 0,
+          "server_injected_delay": {
+            "configured_ms": 0.0,
+            "count": 0,
+            "mean_ms": null,
+            "max_ms": 0.0
+          },
+          "retries": 0,
+          "bytes_received": 6185644,
+          "output_bytes": 2987781,
+          "output_sha256": "0f20a8da1f2b06a5205245f45bc8d5f3673bef54cf5b2212ffeca1b76257073e",
+          "output_rows": 10000,
+          "peak_rss_bytes": 54415360,
+          "peaks": {
+            "http_inflight": 63,
+            "window": 256,
+            "limiter_active": 63,
+            "aimd_limit": 64
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 10000,
+              "mean_ms": 5.844,
+              "p50_ms": 5.394,
+              "p90_ms": 8.687,
+              "p99_ms": 13.991,
+              "max_ms": 20.497
+            },
+            "list": {
+              "count": 20,
+              "mean_ms": 11.286,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 13.142,
+              "max_ms": 13.142
+            },
+            "resource": {
+              "count": 10000,
+              "mean_ms": 5.739,
+              "p50_ms": 5.394,
+              "p90_ms": 7.897,
+              "p99_ms": 13.991,
+              "max_ms": 19.528
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 10000,
+              "mean_ms": 4.678,
+              "p50_ms": 2.516,
+              "p90_ms": 16.929,
+              "p99_ms": 24.786,
+              "max_ms": 33.309
+            },
+            "scheduler_wait": {
+              "count": 10000,
+              "mean_ms": 45.709,
+              "p50_ms": 48.3,
+              "p90_ms": 58.443,
+              "p99_ms": 64.288,
+              "max_ms": 68.298
+            },
+            "writer_batch": {
+              "count": 40,
+              "mean_ms": 17.027,
+              "p50_ms": 18.622,
+              "p90_ms": 22.211,
+              "p99_ms": 22.211,
+              "max_ms": 22.211
+            }
+          },
+          "consistency": "snapshot_verified",
+          "incremental": {
+            "status": "cold: no previous generation",
+            "remote_fetched": 10000,
+            "cache_reused": 0,
+            "cache_miss": 0,
+            "cache_revision_changed": 0,
+            "cache_dependency_changed": 0,
+            "cache_unverifiable": 0
+          },
+          "server_throttled": 0,
+          "wire": {
+            "format": "json",
+            "decision": "json: source.wire = json"
+          },
+          "client_wire_bytes": 6185644,
+          "server_wire_bytes": 6185644,
+          "client_cpu_s": 2.375,
+          "server_cpu_s": 2.1719,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 20,
+            "increases": 424,
+            "same_event_ignored": 188,
+            "final_limit": 64,
+            "min_limit_seen": 4,
+            "max_limit_seen": 64,
+            "events": [
+              {
+                "t": 0.0,
+                "event": "start",
+                "from": 4,
+                "to": 4,
+                "why": "initial limit"
+              },
+              {
+                "t": 0.0142,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "slow start"
+              },
+              {
+                "t": 0.015,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0157,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0159,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "slow start"
+              },
+              {
+                "t": 0.016,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0173,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0177,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0179,
+                "event": "increase",
+                "from": 11,
+                "to": 12,
+                "why": "slow start"
+              },
+              {
+                "t": 0.018,
+                "event": "increase",
+                "from": 12,
+                "to": 13,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0181,
+                "event": "increase",
+                "from": 13,
+                "to": 14,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0195,
+                "event": "increase",
+                "from": 14,
+                "to": 15,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0202,
+                "event": "increase",
+                "from": 15,
+                "to": 16,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0203,
+                "event": "increase",
+                "from": 16,
+                "to": 17,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0213,
+                "event": "increase",
+                "from": 17,
+                "to": 18,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0214,
+                "event": "increase",
+                "from": 18,
+                "to": 19,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0216,
+                "event": "increase",
+                "from": 19,
+                "to": 20,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0217,
+                "event": "increase",
+                "from": 20,
+                "to": 21,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0233,
+                "event": "increase",
+                "from": 21,
+                "to": 22,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0234,
+                "event": "increase",
+                "from": 22,
+                "to": 23,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0235,
+                "event": "increase",
+                "from": 23,
+                "to": 24,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0246,
+                "event": "increase",
+                "from": 24,
+                "to": 25,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0248,
+                "event": "increase",
+                "from": 25,
+                "to": 26,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0249,
+                "event": "increase",
+                "from": 26,
+                "to": 27,
+                "why": "slow start"
+              },
+              {
+                "t": 0.025,
+                "event": "increase",
+                "from": 27,
+                "to": 28,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0251,
+                "event": "increase",
+                "from": 28,
+                "to": 29,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0251,
+                "event": "increase",
+                "from": 29,
+                "to": 30,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0271,
+                "event": "increase",
+                "from": 30,
+                "to": 31,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0273,
+                "event": "increase",
+                "from": 31,
+                "to": 32,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0274,
+                "event": "increase",
+                "from": 32,
+                "to": 33,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0276,
+                "event": "increase",
+                "from": 33,
+                "to": 34,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0277,
+                "event": "increase",
+                "from": 34,
+                "to": 35,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0278,
+                "event": "increase",
+                "from": 35,
+                "to": 36,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0278,
+                "event": "increase",
+                "from": 36,
+                "to": 37,
+                "why": "slow start"
+              },
+              {
+                "t": 0.03,
+                "event": "increase",
+                "from": 37,
+                "to": 38,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0301,
+                "event": "increase",
+                "from": 38,
+                "to": 39,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0303,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0303,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0303,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0326,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0327,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0329,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "slow start"
+              },
+              {
+                "t": 0.033,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0331,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0333,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0333,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0334,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0334,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0334,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0365,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0366,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0368,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0369,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "slow start"
+              },
+              {
+                "t": 0.037,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0371,
+                "event": "decrease",
+                "from": 57,
+                "to": 39,
+                "why": "detail latency 9.9ms > 2.0x reference 4.8ms"
+              },
+              {
+                "t": 0.0442,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0499,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0546,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0592,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0642,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0693,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0743,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0801,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0854,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0896,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0955,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1128,
+                "event": "decrease",
+                "from": 50,
+                "to": 35,
+                "why": "detail latency 10.6ms > 2.0x reference 5.2ms"
+              },
+              {
+                "t": 0.12,
+                "event": "increase",
+                "from": 35,
+                "to": 36,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1237,
+                "event": "increase",
+                "from": 36,
+                "to": 37,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1292,
+                "event": "increase",
+                "from": 37,
+                "to": 38,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.133,
+                "event": "increase",
+                "from": 38,
+                "to": 39,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1378,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.142,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1473,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.152,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1565,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.161,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1692,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.174,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1803,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.185,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1914,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1961,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2029,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2085,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2167,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2232,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2342,
+                "event": "decrease",
+                "from": 55,
+                "to": 38,
+                "why": "detail latency 9.9ms > 2.0x reference 4.9ms"
+              },
+              {
+                "t": 0.2431,
+                "event": "increase",
+                "from": 38,
+                "to": 39,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2479,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2518,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2574,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2609,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2668,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.271,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2763,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2812,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2863,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2901,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2996,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3064,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3123,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3183,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3244,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3301,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3381,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3441,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3533,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3617,
+                "event": "decrease",
+                "from": 58,
+                "to": 40,
+                "why": "resource latency 9.3ms > 2.0x reference 4.5ms"
+              },
+              {
+                "t": 0.371,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3747,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3805,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3852,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.39,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3943,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3995,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4047,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4096,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4143,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4201,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4296,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4359,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4414,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4481,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4547,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4632,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4686,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4757,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4823,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4922,
+                "event": "decrease",
+                "from": 60,
+                "to": 42,
+                "why": "detail latency 9.8ms > 2.0x reference 4.9ms"
+              },
+              {
+                "t": 0.5042,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5091,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5153,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5199,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5252,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5316,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5371,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5422,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5488,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5537,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.563,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5695,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.576,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5819,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.589,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5949,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6017,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6143,
+                "event": "decrease",
+                "from": 59,
+                "to": 41,
+                "why": "resource latency 10.1ms > 2.0x reference 5.0ms"
+              },
+              {
+                "t": 0.6199,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6268,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6327,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6372,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6428,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6479,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6532,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6587,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6643,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6696,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6754,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6797,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6901,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6965,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7029,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7075,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7152,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7196,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7277,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7362,
+                "event": "decrease",
+                "from": 60,
+                "to": 42,
+                "why": "detail latency 9.9ms > 2.0x reference 4.9ms"
+              },
+              {
+                "t": 0.746,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.75,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7585,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7627,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7694,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7733,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7796,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7835,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.79,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7944,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.802,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8075,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8178,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8233,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8308,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.837,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.843,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8482,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8559,
+                "event": "increase",
+                "from": 60,
+                "to": 61,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8653,
+                "event": "decrease",
+                "from": 61,
+                "to": 42,
+                "why": "resource latency 9.9ms > 2.0x reference 4.9ms"
+              },
+              {
+                "t": 0.8713,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8764,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8843,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8892,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8952,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8989,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9052,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9104,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9157,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.92,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9279,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9331,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              }
+            ]
+          },
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 2.6132,
+          "process_wall_seconds": 2.9422,
+          "client_requests": {
+            "list": 20,
+            "detail": 10000,
+            "resource": 10000,
+            "total": 20020
+          },
+          "server_requests": {
+            "list": 20,
+            "total": 20020,
+            "detail": 10000,
+            "resource": 10000
+          },
+          "server_peak_inflight": 1,
+          "server_rejected": 0,
+          "server_injected_delay": {
+            "configured_ms": 0.0,
+            "count": 0,
+            "mean_ms": null,
+            "max_ms": 0.0
+          },
+          "retries": 0,
+          "bytes_received": 6185644,
+          "output_bytes": 2987781,
+          "output_sha256": "0f20a8da1f2b06a5205245f45bc8d5f3673bef54cf5b2212ffeca1b76257073e",
+          "output_rows": 10000,
+          "peak_rss_bytes": 54677504,
+          "peaks": {
+            "http_inflight": 64,
+            "window": 256,
+            "limiter_active": 64,
+            "aimd_limit": 64
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 10000,
+              "mean_ms": 6.012,
+              "p50_ms": 5.394,
+              "p90_ms": 9.556,
+              "p99_ms": 15.39,
+              "max_ms": 22.391
+            },
+            "list": {
+              "count": 20,
+              "mean_ms": 11.125,
+              "p50_ms": 11.563,
+              "p90_ms": 12.288,
+              "p99_ms": 12.288,
+              "max_ms": 12.288
+            },
+            "resource": {
+              "count": 10000,
+              "mean_ms": 5.703,
+              "p50_ms": 5.394,
+              "p90_ms": 7.897,
+              "p99_ms": 13.991,
+              "max_ms": 17.838
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 10000,
+              "mean_ms": 4.468,
+              "p50_ms": 2.516,
+              "p90_ms": 15.39,
+              "p99_ms": 24.786,
+              "max_ms": 29.742
+            },
+            "scheduler_wait": {
+              "count": 10000,
+              "mean_ms": 46.554,
+              "p50_ms": 48.3,
+              "p90_ms": 58.443,
+              "p99_ms": 64.288,
+              "max_ms": 71.916
+            },
+            "writer_batch": {
+              "count": 40,
+              "mean_ms": 16.992,
+              "p50_ms": 18.622,
+              "p90_ms": 22.532,
+              "p99_ms": 23.205,
+              "max_ms": 23.205
+            }
+          },
+          "consistency": "snapshot_verified",
+          "incremental": {
+            "status": "cold: no previous generation",
+            "remote_fetched": 10000,
+            "cache_reused": 0,
+            "cache_miss": 0,
+            "cache_revision_changed": 0,
+            "cache_dependency_changed": 0,
+            "cache_unverifiable": 0
+          },
+          "server_throttled": 0,
+          "wire": {
+            "format": "json",
+            "decision": "json: source.wire = json"
+          },
+          "client_wire_bytes": 6185644,
+          "server_wire_bytes": 6185644,
+          "client_cpu_s": 2.469,
+          "server_cpu_s": 2.3125,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 20,
+            "increases": 419,
+            "same_event_ignored": 164,
+            "final_limit": 64,
+            "min_limit_seen": 4,
+            "max_limit_seen": 64,
+            "events": [
+              {
+                "t": 0.0,
+                "event": "start",
+                "from": 4,
+                "to": 4,
+                "why": "initial limit"
+              },
+              {
+                "t": 0.0151,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0158,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0164,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "slow start"
+              },
+              {
+                "t": 0.017,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0171,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0173,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0182,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0188,
+                "event": "increase",
+                "from": 11,
+                "to": 12,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0189,
+                "event": "increase",
+                "from": 12,
+                "to": 13,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0189,
+                "event": "increase",
+                "from": 13,
+                "to": 14,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0201,
+                "event": "increase",
+                "from": 14,
+                "to": 15,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0202,
+                "event": "increase",
+                "from": 15,
+                "to": 16,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0204,
+                "event": "increase",
+                "from": 16,
+                "to": 17,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0219,
+                "event": "increase",
+                "from": 17,
+                "to": 18,
+                "why": "slow start"
+              },
+              {
+                "t": 0.022,
+                "event": "increase",
+                "from": 18,
+                "to": 19,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0222,
+                "event": "increase",
+                "from": 19,
+                "to": 20,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0223,
+                "event": "increase",
+                "from": 20,
+                "to": 21,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0224,
+                "event": "increase",
+                "from": 21,
+                "to": 22,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0242,
+                "event": "increase",
+                "from": 22,
+                "to": 23,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0244,
+                "event": "increase",
+                "from": 23,
+                "to": 24,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0245,
+                "event": "increase",
+                "from": 24,
+                "to": 25,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0246,
+                "event": "increase",
+                "from": 25,
+                "to": 26,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0248,
+                "event": "increase",
+                "from": 26,
+                "to": 27,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0264,
+                "event": "increase",
+                "from": 27,
+                "to": 28,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0266,
+                "event": "increase",
+                "from": 28,
+                "to": 29,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0266,
+                "event": "increase",
+                "from": 29,
+                "to": 30,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0267,
+                "event": "increase",
+                "from": 30,
+                "to": 31,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0267,
+                "event": "increase",
+                "from": 31,
+                "to": 32,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0284,
+                "event": "increase",
+                "from": 32,
+                "to": 33,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0286,
+                "event": "increase",
+                "from": 33,
+                "to": 34,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0288,
+                "event": "increase",
+                "from": 34,
+                "to": 35,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0289,
+                "event": "increase",
+                "from": 35,
+                "to": 36,
+                "why": "slow start"
+              },
+              {
+                "t": 0.029,
+                "event": "increase",
+                "from": 36,
+                "to": 37,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0291,
+                "event": "increase",
+                "from": 37,
+                "to": 38,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0291,
+                "event": "increase",
+                "from": 38,
+                "to": 39,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0292,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0292,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "slow start"
+              },
+              {
+                "t": 0.032,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0322,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0325,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0327,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0343,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0345,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0346,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0348,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0349,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0349,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "slow start"
+              },
+              {
+                "t": 0.035,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "slow start"
+              },
+              {
+                "t": 0.035,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "slow start"
+              },
+              {
+                "t": 0.038,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0381,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0382,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0383,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0385,
+                "event": "decrease",
+                "from": 57,
+                "to": 39,
+                "why": "detail latency 9.5ms > 2.0x reference 4.7ms"
+              },
+              {
+                "t": 0.0439,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0518,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0558,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0618,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0658,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0713,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0766,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.082,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0872,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.093,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1039,
+                "event": "decrease",
+                "from": 49,
+                "to": 34,
+                "why": "resource latency 9.2ms > 2.0x reference 4.5ms"
+              },
+              {
+                "t": 0.1149,
+                "event": "increase",
+                "from": 34,
+                "to": 35,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1193,
+                "event": "increase",
+                "from": 35,
+                "to": 36,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1237,
+                "event": "increase",
+                "from": 36,
+                "to": 37,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1274,
+                "event": "increase",
+                "from": 37,
+                "to": 38,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1322,
+                "event": "increase",
+                "from": 38,
+                "to": 39,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1368,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1411,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.145,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1504,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.154,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1603,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1643,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1739,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1787,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.185,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1889,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1955,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2012,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2065,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2126,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.219,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2266,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2369,
+                "event": "decrease",
+                "from": 56,
+                "to": 39,
+                "why": "detail latency 9.6ms > 2.0x reference 4.5ms"
+              },
+              {
+                "t": 0.2442,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.25,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2542,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2588,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2633,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2683,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2733,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2784,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.284,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2896,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2941,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3045,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3112,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3167,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3212,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.329,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.334,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3434,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3501,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3606,
+                "event": "decrease",
+                "from": 58,
+                "to": 41,
+                "why": "detail latency 10.7ms > 2.0x reference 5.3ms"
+              },
+              {
+                "t": 0.3742,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3781,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3832,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3888,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3945,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3996,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4052,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4113,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4162,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4228,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4318,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4386,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.444,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4507,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4565,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4631,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.469,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4754,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4863,
+                "event": "decrease",
+                "from": 59,
+                "to": 41,
+                "why": "detail latency 11.0ms > 2.0x reference 5.5ms"
+              },
+              {
+                "t": 0.4971,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5033,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5083,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.513,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5188,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5239,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5291,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5331,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.54,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5445,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5512,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5574,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5668,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5721,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5793,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5836,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5922,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5976,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6052,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6154,
+                "event": "decrease",
+                "from": 60,
+                "to": 42,
+                "why": "resource latency 10.1ms > 2.0x reference 4.9ms"
+              },
+              {
+                "t": 0.6282,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6329,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6381,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.643,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6477,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.653,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6584,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6637,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6695,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6751,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.681,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6899,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6955,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7023,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7079,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7148,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7218,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7295,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7401,
+                "event": "decrease",
+                "from": 60,
+                "to": 42,
+                "why": "detail latency 10.5ms > 2.0x reference 5.1ms"
+              },
+              {
+                "t": 0.7502,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7579,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7639,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7697,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7751,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7794,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7859,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7901,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7966,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.802,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8091,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8142,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.826,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8322,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8395,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8438,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8521,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8588,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8716,
+                "event": "increase",
+                "from": 60,
+                "to": 61,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8743,
+                "event": "decrease",
+                "from": 61,
+                "to": 42,
+                "why": "detail latency 11.0ms > 2.0x reference 5.5ms"
+              },
+              {
+                "t": 0.8806,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8858,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8943,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8991,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9052,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9104,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9161,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9213,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9272,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.933,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9394,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9459,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.955,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              }
+            ]
+          },
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 2.6341,
+          "process_wall_seconds": 2.9557,
+          "client_requests": {
+            "list": 20,
+            "detail": 10000,
+            "resource": 10000,
+            "total": 20020
+          },
+          "server_requests": {
+            "list": 20,
+            "total": 20020,
+            "detail": 10000,
+            "resource": 10000
+          },
+          "server_peak_inflight": 1,
+          "server_rejected": 0,
+          "server_injected_delay": {
+            "configured_ms": 0.0,
+            "count": 0,
+            "mean_ms": null,
+            "max_ms": 0.0
+          },
+          "retries": 0,
+          "bytes_received": 6185644,
+          "output_bytes": 2987781,
+          "output_sha256": "0f20a8da1f2b06a5205245f45bc8d5f3673bef54cf5b2212ffeca1b76257073e",
+          "output_rows": 10000,
+          "peak_rss_bytes": 54771712,
+          "peaks": {
+            "http_inflight": 63,
+            "window": 256,
+            "limiter_active": 63,
+            "aimd_limit": 64
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 10000,
+              "mean_ms": 5.828,
+              "p50_ms": 5.394,
+              "p90_ms": 8.687,
+              "p99_ms": 15.39,
+              "max_ms": 24.574
+            },
+            "list": {
+              "count": 20,
+              "mean_ms": 11.173,
+              "p50_ms": 11.563,
+              "p90_ms": 12.564,
+              "p99_ms": 12.564,
+              "max_ms": 12.564
+            },
+            "resource": {
+              "count": 10000,
+              "mean_ms": 5.579,
+              "p50_ms": 5.394,
+              "p90_ms": 7.897,
+              "p99_ms": 13.991,
+              "max_ms": 18.558
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 10000,
+              "mean_ms": 4.761,
+              "p50_ms": 2.768,
+              "p90_ms": 16.929,
+              "p99_ms": 22.532,
+              "max_ms": 32.792
+            },
+            "scheduler_wait": {
+              "count": 10000,
+              "mean_ms": 47.181,
+              "p50_ms": 48.3,
+              "p90_ms": 58.443,
+              "p99_ms": 64.288,
+              "max_ms": 73.802
+            },
+            "writer_batch": {
+              "count": 40,
+              "mean_ms": 17.143,
+              "p50_ms": 18.622,
+              "p90_ms": 21.872,
+              "p99_ms": 21.872,
+              "max_ms": 21.872
+            }
+          },
+          "consistency": "snapshot_verified",
+          "incremental": {
+            "status": "cold: no previous generation",
+            "remote_fetched": 10000,
+            "cache_reused": 0,
+            "cache_miss": 0,
+            "cache_revision_changed": 0,
+            "cache_dependency_changed": 0,
+            "cache_unverifiable": 0
+          },
+          "server_throttled": 0,
+          "wire": {
+            "format": "json",
+            "decision": "json: source.wire = json"
+          },
+          "client_wire_bytes": 6185644,
+          "server_wire_bytes": 6185644,
+          "client_cpu_s": 2.578,
+          "server_cpu_s": 2.25,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 22,
+            "increases": 435,
+            "same_event_ignored": 157,
+            "final_limit": 64,
+            "min_limit_seen": 4,
+            "max_limit_seen": 64,
+            "events": [
+              {
+                "t": 0.0,
+                "event": "start",
+                "from": 4,
+                "to": 4,
+                "why": "initial limit"
+              },
+              {
+                "t": 0.0142,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "slow start"
+              },
+              {
+                "t": 0.015,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0156,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0162,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0164,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0165,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0175,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0177,
+                "event": "increase",
+                "from": 11,
+                "to": 12,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0184,
+                "event": "increase",
+                "from": 12,
+                "to": 13,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0185,
+                "event": "increase",
+                "from": 13,
+                "to": 14,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0195,
+                "event": "increase",
+                "from": 14,
+                "to": 15,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0196,
+                "event": "increase",
+                "from": 15,
+                "to": 16,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0197,
+                "event": "increase",
+                "from": 16,
+                "to": 17,
+                "why": "slow start"
+              },
+              {
+                "t": 0.021,
+                "event": "increase",
+                "from": 17,
+                "to": 18,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0219,
+                "event": "increase",
+                "from": 18,
+                "to": 19,
+                "why": "slow start"
+              },
+              {
+                "t": 0.022,
+                "event": "increase",
+                "from": 19,
+                "to": 20,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0221,
+                "event": "increase",
+                "from": 20,
+                "to": 21,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0223,
+                "event": "increase",
+                "from": 21,
+                "to": 22,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0239,
+                "event": "increase",
+                "from": 22,
+                "to": 23,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0241,
+                "event": "increase",
+                "from": 23,
+                "to": 24,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0242,
+                "event": "increase",
+                "from": 24,
+                "to": 25,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0243,
+                "event": "increase",
+                "from": 25,
+                "to": 26,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0244,
+                "event": "increase",
+                "from": 26,
+                "to": 27,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0246,
+                "event": "increase",
+                "from": 27,
+                "to": 28,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0264,
+                "event": "increase",
+                "from": 28,
+                "to": 29,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0266,
+                "event": "increase",
+                "from": 29,
+                "to": 30,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0267,
+                "event": "increase",
+                "from": 30,
+                "to": 31,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0267,
+                "event": "increase",
+                "from": 31,
+                "to": 32,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0268,
+                "event": "increase",
+                "from": 32,
+                "to": 33,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0286,
+                "event": "increase",
+                "from": 33,
+                "to": 34,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0288,
+                "event": "increase",
+                "from": 34,
+                "to": 35,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0289,
+                "event": "increase",
+                "from": 35,
+                "to": 36,
+                "why": "slow start"
+              },
+              {
+                "t": 0.029,
+                "event": "increase",
+                "from": 36,
+                "to": 37,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0291,
+                "event": "increase",
+                "from": 37,
+                "to": 38,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0291,
+                "event": "increase",
+                "from": 38,
+                "to": 39,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0291,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0292,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0318,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0321,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0323,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0324,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0325,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0326,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0347,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0349,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "slow start"
+              },
+              {
+                "t": 0.035,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0351,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0353,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0353,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0354,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0379,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0381,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0382,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0383,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "slow start"
+              },
+              {
+                "t": 0.0385,
+                "event": "decrease",
+                "from": 58,
+                "to": 40,
+                "why": "detail latency 9.9ms > 2.0x reference 4.9ms"
+              },
+              {
+                "t": 0.0457,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0513,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0557,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0608,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.065,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0726,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0778,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0846,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.089,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0948,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1054,
+                "event": "decrease",
+                "from": 50,
+                "to": 35,
+                "why": "resource latency 8.9ms > 2.0x reference 4.4ms"
+              },
+              {
+                "t": 0.1184,
+                "event": "increase",
+                "from": 35,
+                "to": 36,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.123,
+                "event": "increase",
+                "from": 36,
+                "to": 37,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.127,
+                "event": "increase",
+                "from": 37,
+                "to": 38,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.132,
+                "event": "increase",
+                "from": 38,
+                "to": 39,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1364,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1406,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1451,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1501,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1545,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1594,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1646,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.17,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1777,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.185,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1899,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1971,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2014,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2082,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2139,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2204,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.229,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2393,
+                "event": "decrease",
+                "from": 56,
+                "to": 39,
+                "why": "detail latency 9.2ms > 2.0x reference 4.6ms"
+              },
+              {
+                "t": 0.2499,
+                "event": "increase",
+                "from": 39,
+                "to": 40,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2546,
+                "event": "increase",
+                "from": 40,
+                "to": 41,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2593,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2646,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2688,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2744,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2795,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2851,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2906,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2975,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.302,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3114,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3162,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3239,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3299,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3365,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3419,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3487,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3536,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3701,
+                "event": "decrease",
+                "from": 58,
+                "to": 41,
+                "why": "detail latency 11.4ms > 2.0x reference 5.7ms"
+              },
+              {
+                "t": 0.379,
+                "event": "increase",
+                "from": 41,
+                "to": 42,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3844,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.389,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3939,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4001,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4055,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4107,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.416,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4214,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4265,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4336,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4422,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4489,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4551,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4615,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.467,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4738,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.48,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4871,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4981,
+                "event": "decrease",
+                "from": 60,
+                "to": 42,
+                "why": "detail latency 11.2ms > 2.0x reference 5.5ms"
+              },
+              {
+                "t": 0.5119,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5173,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5229,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5289,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5345,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5411,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5467,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5512,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5577,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5633,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5729,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5785,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5856,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5901,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5983,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6038,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6113,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6175,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6291,
+                "event": "decrease",
+                "from": 60,
+                "to": 42,
+                "why": "detail latency 11.5ms > 2.0x reference 5.7ms"
+              },
+              {
+                "t": 0.64,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6462,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6507,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6572,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.661,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6675,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6715,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6782,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6835,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6896,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6953,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7048,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7102,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.717,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7212,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7292,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7344,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7422,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7507,
+                "event": "decrease",
+                "from": 60,
+                "to": 42,
+                "why": "resource latency 10.0ms > 2.0x reference 4.9ms"
+              },
+              {
+                "t": 0.7606,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7687,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7741,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7795,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7846,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7898,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7949,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8005,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8062,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8119,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8177,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8267,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8337,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8401,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.846,
+                "event": "increase",
+                "from": 56,
+                "to": 57,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8528,
+                "event": "increase",
+                "from": 57,
+                "to": 58,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.859,
+                "event": "increase",
+                "from": 58,
+                "to": 59,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.866,
+                "event": "increase",
+                "from": 59,
+                "to": 60,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8766,
+                "event": "decrease",
+                "from": 60,
+                "to": 42,
+                "why": "detail latency 10.2ms > 2.0x reference 5.0ms"
+              },
+              {
+                "t": 0.8871,
+                "event": "increase",
+                "from": 42,
+                "to": 43,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8956,
+                "event": "increase",
+                "from": 43,
+                "to": 44,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9008,
+                "event": "increase",
+                "from": 44,
+                "to": 45,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9055,
+                "event": "increase",
+                "from": 45,
+                "to": 46,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9113,
+                "event": "increase",
+                "from": 46,
+                "to": 47,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9153,
+                "event": "increase",
+                "from": 47,
+                "to": 48,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9217,
+                "event": "increase",
+                "from": 48,
+                "to": 49,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9261,
+                "event": "increase",
+                "from": 49,
+                "to": 50,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9326,
+                "event": "increase",
+                "from": 50,
+                "to": 51,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9372,
+                "event": "increase",
+                "from": 51,
+                "to": 52,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9444,
+                "event": "increase",
+                "from": 52,
+                "to": 53,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.95,
+                "event": "increase",
+                "from": 53,
+                "to": 54,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9597,
+                "event": "increase",
+                "from": 54,
+                "to": 55,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9663,
+                "event": "increase",
+                "from": 55,
+                "to": 56,
+                "why": "saturated, no congestion"
+              }
+            ]
+          },
+          "valid": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,5081 @@
+{
+  "environment": {
+    "timestamp": "2026-12-05T07:40:22+00:00",
+    "os": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 20,
+    "python": "3.13.3",
+    "implementation": "CPython",
+    "hyperfetch": "0.1.0.dev0",
+    "aiohttp": "3.14.5",
+    "generator_version": "1",
+    "note": "client and simulator share one machine over loopback; latency is simulated"
+  },
+  "command": [
+    "benchmarks\\run.py",
+    "--records",
+    "1000",
+    "--latency-ms",
+    "10",
+    "--server-max-concurrency",
+    "32",
+    "--reject-overload",
+    "--sim-args",
+    "--capacity-change 600:8",
+    "--concurrency",
+    "8",
+    "32",
+    "--variant",
+    "B2-aimd:run.adaptive=true,run.concurrency=4,run.max_concurrency=64,cache.single_flight=false,cache.shared_max_entries=0",
+    "--repeats",
+    "3",
+    "--output",
+    "benchmarks\\results\\phase3-B4-capacity-drop.json"
+  ],
+  "scenarios": [
+    {
+      "variant": "B1-c8",
+      "client_sets": {
+        "run.concurrency": "8",
+        "cache.single_flight": "false",
+        "cache.shared_max_entries": "0",
+        "run.window": "0"
+      },
+      "dataset": {
+        "seed": 1,
+        "records": 1000,
+        "resources": 50,
+        "description_bytes": 200
+      },
+      "simulation": {
+        "latency_ms_per_request": 10.0,
+        "server_max_concurrency": 32,
+        "server_rejects_overload": true,
+        "extra_sim_args": "--capacity-change 600:8"
+      },
+      "client": {
+        "page_size": 500,
+        "max_attempts": 4
+      },
+      "persistent_cache": "none (Phase 4)",
+      "reference": {
+        "sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+        "rows": 1000,
+        "compute_seconds": 0.031
+      },
+      "all_runs_valid": true,
+      "summary": {
+        "repeats": 3,
+        "valid_runs": 3,
+        "engine_wall_seconds_median": 3.0759,
+        "engine_wall_seconds_min": 3.0069,
+        "engine_wall_seconds_max": 3.3442,
+        "records_per_second_median": 325.1,
+        "requests_per_record": 2.003,
+        "retries_median": 1,
+        "resource_requests_median": 1000,
+        "aimd_final_limit_median": 0,
+        "server_peak_inflight_max": 8,
+        "peak_rss_mib_median": 42.9
+      },
+      "runs": [
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 3.0759,
+          "process_wall_seconds": 3.3583,
+          "client_requests": {
+            "list": 2,
+            "detail": 1001,
+            "resource": 1000,
+            "total": 2003
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2003,
+            "detail": 1001,
+            "resource": 1000
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 1,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.712,
+            "max_ms": 21.658
+          },
+          "retries": 1,
+          "bytes_received": 618518,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 44941312,
+          "peaks": {
+            "http_inflight": 9,
+            "window": 32,
+            "limiter_active": 8
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1001,
+              "mean_ms": 11.466,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 22.874
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 22.787,
+              "p50_ms": 22.532,
+              "p90_ms": 23.481,
+              "p99_ms": 23.481,
+              "max_ms": 23.481
+            },
+            "resource": {
+              "count": 1000,
+              "mean_ms": 11.755,
+              "p50_ms": 12.719,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 22.916
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 3.833,
+              "p50_ms": 0.281,
+              "p90_ms": 0.882,
+              "p99_ms": 125.278,
+              "max_ms": 162.533
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 67.862,
+              "p50_ms": 70.716,
+              "p90_ms": 77.788,
+              "p99_ms": 85.567,
+              "max_ms": 100.677
+            },
+            "writer_batch": {
+              "count": 4,
+              "mean_ms": 3.055,
+              "p50_ms": 2.768,
+              "p90_ms": 3.872,
+              "p99_ms": 3.872,
+              "max_ms": 3.872
+            }
+          },
+          "consistency": "snapshot_verified",
+          "server_throttled": 0,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 0,
+            "increases": 0,
+            "same_event_ignored": 0,
+            "final_limit": null,
+            "min_limit_seen": null,
+            "max_limit_seen": null,
+            "events": []
+          },
+          "run_order": 0,
+          "repeat": 0,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 3.0069,
+          "process_wall_seconds": 3.3171,
+          "client_requests": {
+            "list": 2,
+            "detail": 1001,
+            "resource": 1000,
+            "total": 2003
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2003,
+            "detail": 1001,
+            "resource": 1000
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 1,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.706,
+            "max_ms": 20.503
+          },
+          "retries": 1,
+          "bytes_received": 618518,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 44867584,
+          "peaks": {
+            "http_inflight": 9,
+            "window": 32,
+            "limiter_active": 8
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1001,
+              "mean_ms": 11.604,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 21.769
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 21.855,
+              "p50_ms": 22.532,
+              "p90_ms": 22.826,
+              "p99_ms": 22.826,
+              "max_ms": 22.826
+            },
+            "resource": {
+              "count": 1000,
+              "mean_ms": 11.747,
+              "p50_ms": 12.719,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 21.558
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 0.433,
+              "p50_ms": 0.309,
+              "p90_ms": 0.802,
+              "p99_ms": 1.174,
+              "max_ms": 22.499
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 69.147,
+              "p50_ms": 70.716,
+              "p90_ms": 77.788,
+              "p99_ms": 77.788,
+              "max_ms": 79.256
+            },
+            "writer_batch": {
+              "count": 4,
+              "mean_ms": 2.945,
+              "p50_ms": 2.768,
+              "p90_ms": 4.253,
+              "p99_ms": 4.253,
+              "max_ms": 4.253
+            }
+          },
+          "consistency": "snapshot_verified",
+          "server_throttled": 0,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 0,
+            "increases": 0,
+            "same_event_ignored": 0,
+            "final_limit": null,
+            "min_limit_seen": null,
+            "max_limit_seen": null,
+            "events": []
+          },
+          "run_order": 3,
+          "repeat": 1,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 3.3442,
+          "process_wall_seconds": 3.6467,
+          "client_requests": {
+            "list": 4,
+            "detail": 1000,
+            "resource": 1000,
+            "total": 2004
+          },
+          "server_requests": {
+            "list": 4,
+            "total": 2004,
+            "detail": 1000,
+            "resource": 1000
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 2,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.707,
+            "max_ms": 14.501
+          },
+          "retries": 2,
+          "bytes_received": 618541,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 45268992,
+          "peaks": {
+            "http_inflight": 9,
+            "window": 32,
+            "limiter_active": 8
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1000,
+              "mean_ms": 11.537,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 14.835
+            },
+            "list": {
+              "count": 4,
+              "mean_ms": 11.458,
+              "p50_ms": 1.891,
+              "p90_ms": 21.953,
+              "p99_ms": 21.953,
+              "max_ms": 21.953
+            },
+            "resource": {
+              "count": 1000,
+              "mean_ms": 11.698,
+              "p50_ms": 12.719,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 15.914
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 12.422,
+              "p50_ms": 0.281,
+              "p90_ms": 0.802,
+              "p99_ms": 420.553,
+              "max_ms": 420.553
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 67.786,
+              "p50_ms": 70.716,
+              "p90_ms": 75.873,
+              "p99_ms": 75.873,
+              "max_ms": 75.873
+            },
+            "writer_batch": {
+              "count": 4,
+              "mean_ms": 3.02,
+              "p50_ms": 2.288,
+              "p90_ms": 4.373,
+              "p99_ms": 4.373,
+              "max_ms": 4.373
+            }
+          },
+          "consistency": "snapshot_verified",
+          "server_throttled": 0,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 0,
+            "increases": 0,
+            "same_event_ignored": 0,
+            "final_limit": null,
+            "min_limit_seen": null,
+            "max_limit_seen": null,
+            "events": []
+          },
+          "run_order": 6,
+          "repeat": 2,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "variant": "B1-c32",
+      "client_sets": {
+        "run.concurrency": "32",
+        "cache.single_flight": "false",
+        "cache.shared_max_entries": "0",
+        "run.window": "0"
+      },
+      "dataset": {
+        "seed": 1,
+        "records": 1000,
+        "resources": 50,
+        "description_bytes": 200
+      },
+      "simulation": {
+        "latency_ms_per_request": 10.0,
+        "server_max_concurrency": 32,
+        "server_rejects_overload": true,
+        "extra_sim_args": "--capacity-change 600:8"
+      },
+      "client": {
+        "page_size": 500,
+        "max_attempts": 4
+      },
+      "persistent_cache": "none (Phase 4)",
+      "reference": {
+        "sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+        "rows": 1000,
+        "compute_seconds": 0.031
+      },
+      "all_runs_valid": false,
+      "summary": {
+        "repeats": 3,
+        "valid_runs": 0
+      },
+      "runs": [
+        {
+          "valid": false,
+          "exit_code": 3,
+          "error": "hyperfetch: error: TransientSourceError: detail: HTTP 503 for http://127.0.0.1:59819/api/v1/records/R0000023 (gave up after 1 attempt(s): retry_budget)",
+          "server_requests": {
+            "list": 1,
+            "total": 37,
+            "detail": 36
+          },
+          "server_rejected": 27,
+          "server_throttled": 0,
+          "run_order": 1,
+          "repeat": 0
+        },
+        {
+          "valid": false,
+          "exit_code": 3,
+          "error": "hyperfetch: error: TransientSourceError: detail: HTTP 503 for http://127.0.0.1:59819/api/v1/records/R0000023 (gave up after 1 attempt(s): retry_budget)",
+          "server_requests": {
+            "list": 1,
+            "total": 42,
+            "detail": 41
+          },
+          "server_rejected": 32,
+          "server_throttled": 0,
+          "run_order": 4,
+          "repeat": 1
+        },
+        {
+          "valid": false,
+          "exit_code": 3,
+          "error": "hyperfetch: error: TransientSourceError: detail: HTTP 503 for http://127.0.0.1:59819/api/v1/records/R0000023 (gave up after 1 attempt(s): retry_budget)",
+          "server_requests": {
+            "list": 1,
+            "total": 43,
+            "detail": 42
+          },
+          "server_rejected": 33,
+          "server_throttled": 0,
+          "run_order": 7,
+          "repeat": 2
+        }
+      ]
+    },
+    {
+      "variant": "B2-aimd",
+      "client_sets": {
+        "run.adaptive": "true",
+        "run.concurrency": "4",
+        "run.max_concurrency": "64",
+        "cache.single_flight": "false",
+        "cache.shared_max_entries": "0"
+      },
+      "dataset": {
+        "seed": 1,
+        "records": 1000,
+        "resources": 50,
+        "description_bytes": 200
+      },
+      "simulation": {
+        "latency_ms_per_request": 10.0,
+        "server_max_concurrency": 32,
+        "server_rejects_overload": true,
+        "extra_sim_args": "--capacity-change 600:8"
+      },
+      "client": {
+        "page_size": 500,
+        "max_attempts": 4
+      },
+      "persistent_cache": "none (Phase 4)",
+      "reference": {
+        "sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+        "rows": 1000,
+        "compute_seconds": 0.031
+      },
+      "all_runs_valid": true,
+      "summary": {
+        "repeats": 3,
+        "valid_runs": 3,
+        "engine_wall_seconds_median": 4.3344,
+        "engine_wall_seconds_min": 4.2418,
+        "engine_wall_seconds_max": 4.3513,
+        "records_per_second_median": 230.7,
+        "requests_per_record": 2.049,
+        "retries_median": 45,
+        "resource_requests_median": 1017,
+        "aimd_final_limit_median": 7,
+        "server_peak_inflight_max": 8,
+        "peak_rss_mib_median": 43.4
+      },
+      "runs": [
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 4.3344,
+          "process_wall_seconds": 4.6303,
+          "client_requests": {
+            "list": 2,
+            "detail": 1028,
+            "resource": 1019,
+            "total": 2049
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2049,
+            "detail": 1028,
+            "resource": 1019
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 47,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.827,
+            "max_ms": 14.119
+          },
+          "retries": 47,
+          "bytes_received": 619576,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 45674496,
+          "peaks": {
+            "http_inflight": 11,
+            "window": 256,
+            "limiter_active": 11,
+            "aimd_limit": 11
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1028,
+              "mean_ms": 11.543,
+              "p50_ms": 12.719,
+              "p90_ms": 13.991,
+              "p99_ms": 13.991,
+              "max_ms": 14.809
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 22.138,
+              "p50_ms": 22.532,
+              "p90_ms": 22.803,
+              "p99_ms": 22.803,
+              "max_ms": 22.803
+            },
+            "resource": {
+              "count": 1019,
+              "mean_ms": 11.668,
+              "p50_ms": 12.719,
+              "p90_ms": 13.991,
+              "p99_ms": 15.025,
+              "max_ms": 15.025
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 102.385,
+              "p50_ms": 103.536,
+              "p90_ms": 221.938,
+              "p99_ms": 393.177,
+              "max_ms": 446.954
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 820.466,
+              "p50_ms": 927.091,
+              "p90_ms": 1075.701,
+              "p99_ms": 1075.701,
+              "max_ms": 1075.701
+            },
+            "writer_batch": {
+              "count": 4,
+              "mean_ms": 4.126,
+              "p50_ms": 4.053,
+              "p90_ms": 4.553,
+              "p99_ms": 4.553,
+              "max_ms": 4.553
+            }
+          },
+          "consistency": "snapshot_verified",
+          "server_throttled": 0,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 42,
+            "increases": 219,
+            "same_event_ignored": 5,
+            "final_limit": 7,
+            "min_limit_seen": 4,
+            "max_limit_seen": 11,
+            "events": [
+              {
+                "t": 0.0,
+                "event": "start",
+                "from": 4,
+                "to": 4,
+                "why": "initial limit"
+              },
+              {
+                "t": 0.0466,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0583,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0704,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0818,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0942,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0954,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.1155,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1278,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1406,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1524,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1644,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1649,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.1854,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1973,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2106,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2324,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2449,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2566,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2573,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.2789,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3021,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3141,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3262,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3382,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3387,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.3736,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3851,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4095,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4234,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4368,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4379,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.4716,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.495,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5071,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5198,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5428,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5444,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.5659,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5909,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6047,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.617,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6393,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6408,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.6616,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6731,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6952,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7078,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7301,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7421,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.743,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.7679,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7795,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7997,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8114,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8126,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.8334,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8346,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8571,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8706,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8822,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8861,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.9066,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.919,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9332,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9476,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9707,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9847,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.986,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.009,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0333,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.056,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0706,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0825,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0831,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.1068,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1306,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1549,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1764,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1886,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1965,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.2224,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.249,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2634,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2837,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2961,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2974,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.3201,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.333,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3449,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3569,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3574,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.3806,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4044,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4178,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4301,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4422,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4426,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.4639,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.489,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5019,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5139,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5359,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5486,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5496,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.5837,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5964,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6107,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6225,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.623,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.6478,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6693,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.682,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6954,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7199,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7342,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7358,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.7701,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.793,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8071,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8313,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.846,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.847,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.8802,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.903,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9161,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9389,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9523,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9538,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.9877,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.001,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0269,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0405,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0627,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0749,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0758,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.0983,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1107,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.131,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1441,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.166,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1795,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1818,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.2017,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2141,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2253,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2462,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.258,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2595,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.2939,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.318,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3353,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3592,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3719,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3726,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.4075,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4218,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4335,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4468,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4475,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.469,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4808,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4932,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5077,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5213,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5227,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.5443,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5586,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5703,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5922,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6038,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.605,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.6288,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6418,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6655,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.678,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.69,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.711,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7132,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.747,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7622,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7863,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7993,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8232,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8379,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8392,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.8615,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8745,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8985,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9206,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9355,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9371,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.9612,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9854,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0078,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0206,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0453,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.048,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 3.0716,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0936,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              }
+            ]
+          },
+          "run_order": 2,
+          "repeat": 0,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 4.2418,
+          "process_wall_seconds": 4.5326,
+          "client_requests": {
+            "list": 2,
+            "detail": 1033,
+            "resource": 1012,
+            "total": 2047
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2047,
+            "detail": 1033,
+            "resource": 1012
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 45,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.802,
+            "max_ms": 19.968
+          },
+          "retries": 45,
+          "bytes_received": 619530,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 45469696,
+          "peaks": {
+            "http_inflight": 10,
+            "window": 256,
+            "limiter_active": 11,
+            "aimd_limit": 11
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1033,
+              "mean_ms": 11.396,
+              "p50_ms": 12.719,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 21.052
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 21.304,
+              "p50_ms": 20.484,
+              "p90_ms": 22.336,
+              "p99_ms": 22.336,
+              "max_ms": 22.336
+            },
+            "resource": {
+              "count": 1012,
+              "mean_ms": 11.625,
+              "p50_ms": 12.719,
+              "p90_ms": 12.719,
+              "p99_ms": 15.39,
+              "max_ms": 20.657
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 107.295,
+              "p50_ms": 103.536,
+              "p90_ms": 221.938,
+              "p99_ms": 357.434,
+              "max_ms": 403.937
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 813.063,
+              "p50_ms": 927.091,
+              "p90_ms": 1019.8,
+              "p99_ms": 1093.482,
+              "max_ms": 1093.482
+            },
+            "writer_batch": {
+              "count": 4,
+              "mean_ms": 3.71,
+              "p50_ms": 3.349,
+              "p90_ms": 4.646,
+              "p99_ms": 4.646,
+              "max_ms": 4.646
+            }
+          },
+          "consistency": "snapshot_verified",
+          "server_throttled": 0,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 43,
+            "increases": 218,
+            "same_event_ignored": 2,
+            "final_limit": 5,
+            "min_limit_seen": 2,
+            "max_limit_seen": 11,
+            "events": [
+              {
+                "t": 0.0,
+                "event": "start",
+                "from": 4,
+                "to": 4,
+                "why": "initial limit"
+              },
+              {
+                "t": 0.0453,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.058,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0702,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0826,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0945,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0961,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.1156,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1286,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1419,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1632,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1755,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1893,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1904,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.2126,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.237,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2507,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2733,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.286,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2981,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.3325,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3456,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.359,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3816,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3938,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3952,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.4178,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4424,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4655,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4788,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5011,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5141,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5167,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.537,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5483,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5693,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5822,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5957,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5968,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.6221,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6456,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6695,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6823,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.705,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7175,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.719,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.7405,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7519,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7646,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7883,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8006,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8012,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.834,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8543,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8728,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8864,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8876,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.9099,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9221,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9452,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9584,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9731,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9858,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9862,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.0205,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0334,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0573,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0711,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0926,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.105,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1058,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.1287,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1518,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1734,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1949,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1963,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.218,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2312,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2524,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.265,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2785,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2915,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2919,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.3254,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3365,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3588,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3711,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3847,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3852,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.4072,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4324,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4439,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4651,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4781,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.48,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.5023,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5257,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5409,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5639,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5656,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.5868,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6002,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6244,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6375,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6509,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.673,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6749,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.7021,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7199,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7322,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.75,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7658,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.768,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.7903,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8136,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8264,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8377,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8382,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.8603,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8722,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8842,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8965,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9086,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9092,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.9313,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9433,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.955,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9774,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9896,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0025,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0034,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.0247,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0477,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0605,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0732,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0925,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0934,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.1275,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1407,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1624,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.174,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.175,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.1879,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2076,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2201,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2424,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2533,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2544,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.2756,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2893,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3118,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3244,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3357,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3584,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3599,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.382,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4168,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4301,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4454,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4467,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.48,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5047,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5177,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5292,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5299,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.5519,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5755,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5886,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6003,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6238,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6385,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6401,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.6757,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6994,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.712,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7347,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7478,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7709,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7737,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.7966,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8209,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8454,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8583,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8824,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8931,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.9201,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9443,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9576,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9802,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9936,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9956,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 3.0298,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0533,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0665,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0786,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0994,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.1015,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 3.1366,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.1598,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              }
+            ]
+          },
+          "run_order": 5,
+          "repeat": 1,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 4.3513,
+          "process_wall_seconds": 4.6453,
+          "client_requests": {
+            "list": 2,
+            "detail": 1028,
+            "resource": 1017,
+            "total": 2047
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2047,
+            "detail": 1028,
+            "resource": 1017
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 45,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.833,
+            "max_ms": 21.399
+          },
+          "retries": 45,
+          "bytes_received": 619530,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 45264896,
+          "peaks": {
+            "http_inflight": 10,
+            "window": 256,
+            "limiter_active": 11,
+            "aimd_limit": 11
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1028,
+              "mean_ms": 11.628,
+              "p50_ms": 12.719,
+              "p90_ms": 13.991,
+              "p99_ms": 13.991,
+              "max_ms": 25.027
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 21.871,
+              "p50_ms": 21.977,
+              "p90_ms": 21.977,
+              "p99_ms": 21.977,
+              "max_ms": 21.977
+            },
+            "resource": {
+              "count": 1017,
+              "mean_ms": 11.699,
+              "p50_ms": 12.719,
+              "p90_ms": 13.991,
+              "p99_ms": 13.991,
+              "max_ms": 25.42
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 121.18,
+              "p50_ms": 103.536,
+              "p90_ms": 268.545,
+              "p99_ms": 575.65,
+              "max_ms": 618.972
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 813.658,
+              "p50_ms": 927.091,
+              "p90_ms": 1107.567,
+              "p99_ms": 1107.567,
+              "max_ms": 1107.567
+            },
+            "writer_batch": {
+              "count": 4,
+              "mean_ms": 3.267,
+              "p50_ms": 3.349,
+              "p90_ms": 4.498,
+              "p99_ms": 4.498,
+              "max_ms": 4.498
+            }
+          },
+          "consistency": "snapshot_verified",
+          "server_throttled": 0,
+          "shared": {
+            "shared_cache_hits": 0,
+            "shared_cache_misses": 0,
+            "single_flight_followers": 0
+          },
+          "shared_requests_avoided": 0,
+          "aimd": {
+            "decreases": 43,
+            "increases": 221,
+            "same_event_ignored": 2,
+            "final_limit": 9,
+            "min_limit_seen": 2,
+            "max_limit_seen": 11,
+            "events": [
+              {
+                "t": 0.0,
+                "event": "start",
+                "from": 4,
+                "to": 4,
+                "why": "initial limit"
+              },
+              {
+                "t": 0.0465,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0594,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0723,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0851,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.097,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.0983,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.1187,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1307,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1435,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1657,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1783,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.191,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.1919,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.214,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2266,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2388,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2504,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2512,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.2731,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.2964,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3094,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.323,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3454,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.349,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.3696,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3812,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.3949,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4074,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4299,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4427,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4443,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.4676,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.4896,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5017,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5131,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5248,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5251,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.5297,
+                "event": "decrease",
+                "from": 5,
+                "to": 2,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.5458,
+                "event": "increase",
+                "from": 2,
+                "to": 3,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5679,
+                "event": "increase",
+                "from": 3,
+                "to": 4,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.5923,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.604,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6169,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6378,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6507,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6529,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.6747,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.6886,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7008,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.713,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.725,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7254,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.7458,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.758,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7818,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.7963,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8096,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8228,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8236,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.8553,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8678,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.8919,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9037,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9159,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9164,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 0.9379,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9615,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9854,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 0.9988,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0229,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0261,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.058,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.081,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.0942,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1083,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1215,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1221,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.1538,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1686,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1921,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.1947,
+                "event": "decrease",
+                "from": 8,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.2298,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2412,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2635,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2766,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.2886,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.302,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3025,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.3358,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3495,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3744,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3871,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3988,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.3994,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.4213,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4451,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4692,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.4823,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5058,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.507,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.5429,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5661,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5794,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.5932,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.594,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.6175,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6393,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6521,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.665,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.6875,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7006,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7022,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.7357,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7598,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7734,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.7975,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8114,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8355,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8387,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.8612,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.8838,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9077,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9211,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9439,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9461,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 1.9751,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 1.9992,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0131,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0373,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0495,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.0547,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.0839,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1067,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1191,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1427,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1568,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.1581,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.1941,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2179,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2323,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2552,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.2683,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.27,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.3031,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3253,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3379,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3594,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.3737,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.376,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.4118,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4354,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.448,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4612,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4837,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.4868,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.5199,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5328,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5557,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5671,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.5678,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.589,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6013,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6243,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6357,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6484,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6497,
+                "event": "decrease",
+                "from": 9,
+                "to": 4,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.6718,
+                "event": "increase",
+                "from": 4,
+                "to": 5,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.6849,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7095,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7227,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.736,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7487,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7493,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.7839,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.7966,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8212,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8349,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8488,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8499,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.8737,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.8991,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9123,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9363,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9498,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.973,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 2.9756,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 2.9954,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0096,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0336,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0576,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.0708,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.094,
+                "event": "increase",
+                "from": 10,
+                "to": 11,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.096,
+                "event": "decrease",
+                "from": 11,
+                "to": 5,
+                "why": "HTTP 503"
+              },
+              {
+                "t": 3.1176,
+                "event": "increase",
+                "from": 5,
+                "to": 6,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.1296,
+                "event": "increase",
+                "from": 6,
+                "to": 7,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.1508,
+                "event": "increase",
+                "from": 7,
+                "to": 8,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.1639,
+                "event": "increase",
+                "from": 8,
+                "to": 9,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.1891,
+                "event": "increase",
+                "from": 9,
+                "to": 10,
+                "why": "saturated, no congestion"
+              },
+              {
+                "t": 3.1918,
+                "event": "decrease",
+                "from": 10,
+                "to": 5,
+                "why": "HTTP 503"
+              }
+            ]
+          },
+          "run_order": 8,
+          "repeat": 2,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

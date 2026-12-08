@@ -1,0 +1,34 @@
+# Export from the local simulator (start it with: ingestflux-sim --records 1000)
+[source]
+adapter = "synthetic"
+base_url = "http://127.0.0.1:8765"
+allow_insecure_loopback = true   # local-test switch: plain HTTP to loopback only
+page_size = 500
+parallel_pages = 4   # only used if the source contract allows random access to a pinned snapshot
+wire = "auto"        # json | json-gzip | grpc | auto (tuned per source, else json)
+# grpc_target = "127.0.0.1:50051"   # with ingestflux-sim --grpc-port 50051 and pip install .[grpc]
+
+[http]
+connect_timeout_s = 5
+read_timeout_s = 30
+
+[output]
+directory = "ingestflux-out"
+keep_generations = 3
+formula_escape = true
+
+[run]
+# adaptive unset = auto: use the setting saved by `ingestflux tune` for this source if fresh,
+# otherwise AIMD. Set adaptive = true / false to force either.
+concurrency = 4      # fixed limit, or AIMD's starting point
+max_concurrency = 32 # hard ceiling; put provider limits here
+window = 0           # max fetched-but-unwritten records; 0 = 4 x the ceiling
+deadline_s = 600
+
+[cache]
+single_flight = true        # concurrent lookups of one linked resource share one request
+shared_max_entries = 10000  # completed linked-resource cache (0 = off)
+shared_ttl_s = 300
+
+[incremental]
+enabled = true       # reuse unchanged records from the previous generation's cache

@@ -1,0 +1,857 @@
+{
+  "environment": {
+    "timestamp": "2026-12-04T22:42:39+00:00",
+    "os": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 20,
+    "python": "3.13.3",
+    "implementation": "CPython",
+    "hyperfetch": "0.1.0.dev0",
+    "aiohttp": "3.14.5",
+    "generator_version": "1",
+    "note": "client and simulator share one machine over loopback; latency is simulated"
+  },
+  "command": [
+    "benchmarks\\run.py",
+    "--records",
+    "1000",
+    "--latency-ms",
+    "10",
+    "--concurrency",
+    "4",
+    "8",
+    "16",
+    "64",
+    "--repeats",
+    "3",
+    "--server-max-concurrency",
+    "8",
+    "--reject-overload",
+    "--output",
+    "benchmarks\\results\\phase2-capacity-reject.json"
+  ],
+  "scenarios": [
+    {
+      "profile": "B1-bounded-parallel",
+      "dataset": {
+        "seed": 1,
+        "records": 1000,
+        "resources": 50,
+        "description_bytes": 200
+      },
+      "simulation": {
+        "latency_ms_per_request": 10.0,
+        "server_max_concurrency": 8,
+        "server_rejects_overload": true
+      },
+      "client": {
+        "concurrency": 4,
+        "window": 16,
+        "page_size": 500,
+        "max_attempts": 4
+      },
+      "cache_state": "none",
+      "reference": {
+        "sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+        "rows": 1000,
+        "compute_seconds": 0.032
+      },
+      "all_runs_valid": true,
+      "summary": {
+        "repeats": 3,
+        "valid_runs": 3,
+        "engine_wall_seconds_median": 6.0297,
+        "engine_wall_seconds_min": 6.0235,
+        "engine_wall_seconds_max": 6.0323,
+        "records_per_second_median": 165.8,
+        "requests_per_record": 2.002,
+        "retries_median": 0,
+        "server_peak_inflight_max": 5,
+        "peak_rss_mib_median": 42.8
+      },
+      "runs": [
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 6.0323,
+          "process_wall_seconds": 6.3256,
+          "client_requests": {
+            "list": 2,
+            "detail": 1000,
+            "resource": 1000,
+            "total": 2002
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2002,
+            "detail": 1000,
+            "resource": 1000
+          },
+          "server_peak_inflight": 5,
+          "server_rejected": 0,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.74,
+            "max_ms": 12.685
+          },
+          "retries": 0,
+          "bytes_received": 618495,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 44634112,
+          "peaks": {
+            "http_inflight": 5,
+            "window": 16
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1000,
+              "mean_ms": 11.732,
+              "p50_ms": 12.719,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 14.456
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 22.479,
+              "p50_ms": 22.532,
+              "p90_ms": 22.926,
+              "p99_ms": 22.926,
+              "max_ms": 22.926
+            },
+            "resource": {
+              "count": 1000,
+              "mean_ms": 11.892,
+              "p50_ms": 12.719,
+              "p90_ms": 13.941,
+              "p99_ms": 13.941,
+              "max_ms": 13.941
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 0.414,
+              "p50_ms": 0.374,
+              "p90_ms": 0.882,
+              "p99_ms": 1.174,
+              "max_ms": 1.348
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 70.638,
+              "p50_ms": 77.197,
+              "p90_ms": 77.197,
+              "p99_ms": 77.197,
+              "max_ms": 77.197
+            }
+          },
+          "consistency": "snapshot_verified",
+          "run_order": 0,
+          "repeat": 0,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 6.0297,
+          "process_wall_seconds": 6.3253,
+          "client_requests": {
+            "list": 2,
+            "detail": 1000,
+            "resource": 1000,
+            "total": 2002
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2002,
+            "detail": 1000,
+            "resource": 1000
+          },
+          "server_peak_inflight": 5,
+          "server_rejected": 0,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.766,
+            "max_ms": 12.716
+          },
+          "retries": 0,
+          "bytes_received": 618495,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 45019136,
+          "peaks": {
+            "http_inflight": 5,
+            "window": 16
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1000,
+              "mean_ms": 11.811,
+              "p50_ms": 12.719,
+              "p90_ms": 13.991,
+              "p99_ms": 13.991,
+              "max_ms": 14.757
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 21.275,
+              "p50_ms": 21.715,
+              "p90_ms": 21.715,
+              "p99_ms": 21.715,
+              "max_ms": 21.715
+            },
+            "resource": {
+              "count": 1000,
+              "mean_ms": 11.85,
+              "p50_ms": 12.719,
+              "p90_ms": 13.991,
+              "p99_ms": 13.991,
+              "max_ms": 14.593
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 0.436,
+              "p50_ms": 0.34,
+              "p90_ms": 0.882,
+              "p99_ms": 1.291,
+              "max_ms": 10.955
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 70.667,
+              "p50_ms": 77.638,
+              "p90_ms": 77.638,
+              "p99_ms": 77.638,
+              "max_ms": 77.638
+            }
+          },
+          "consistency": "snapshot_verified",
+          "run_order": 4,
+          "repeat": 1,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 6.0235,
+          "process_wall_seconds": 6.3394,
+          "client_requests": {
+            "list": 2,
+            "detail": 1000,
+            "resource": 1000,
+            "total": 2002
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2002,
+            "detail": 1000,
+            "resource": 1000
+          },
+          "server_peak_inflight": 5,
+          "server_rejected": 0,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.741,
+            "max_ms": 12.608
+          },
+          "retries": 0,
+          "bytes_received": 618495,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 44838912,
+          "peaks": {
+            "http_inflight": 5,
+            "window": 16
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1000,
+              "mean_ms": 11.657,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 13.582,
+              "max_ms": 13.582
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 22.724,
+              "p50_ms": 22.769,
+              "p90_ms": 22.769,
+              "p99_ms": 22.769,
+              "max_ms": 22.769
+            },
+            "resource": {
+              "count": 1000,
+              "mean_ms": 11.954,
+              "p50_ms": 12.719,
+              "p90_ms": 13.991,
+              "p99_ms": 14.722,
+              "max_ms": 14.722
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 0.413,
+              "p50_ms": 0.374,
+              "p90_ms": 0.882,
+              "p99_ms": 1.291,
+              "max_ms": 1.491
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 70.587,
+              "p50_ms": 77.328,
+              "p90_ms": 77.328,
+              "p99_ms": 77.328,
+              "max_ms": 77.328
+            }
+          },
+          "consistency": "snapshot_verified",
+          "run_order": 8,
+          "repeat": 2,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "profile": "B1-bounded-parallel",
+      "dataset": {
+        "seed": 1,
+        "records": 1000,
+        "resources": 50,
+        "description_bytes": 200
+      },
+      "simulation": {
+        "latency_ms_per_request": 10.0,
+        "server_max_concurrency": 8,
+        "server_rejects_overload": true
+      },
+      "client": {
+        "concurrency": 8,
+        "window": 32,
+        "page_size": 500,
+        "max_attempts": 4
+      },
+      "cache_state": "none",
+      "reference": {
+        "sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+        "rows": 1000,
+        "compute_seconds": 0.032
+      },
+      "all_runs_valid": true,
+      "summary": {
+        "repeats": 3,
+        "valid_runs": 3,
+        "engine_wall_seconds_median": 3.07,
+        "engine_wall_seconds_min": 3.0174,
+        "engine_wall_seconds_max": 3.1158,
+        "records_per_second_median": 325.7,
+        "requests_per_record": 2.003,
+        "retries_median": 1,
+        "server_peak_inflight_max": 8,
+        "peak_rss_mib_median": 42.3
+      },
+      "runs": [
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 3.0174,
+          "process_wall_seconds": 3.3322,
+          "client_requests": {
+            "list": 2,
+            "detail": 1001,
+            "resource": 1000,
+            "total": 2003
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2003,
+            "detail": 1001,
+            "resource": 1000
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 1,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.71,
+            "max_ms": 19.914
+          },
+          "retries": 1,
+          "bytes_received": 618518,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 44408832,
+          "peaks": {
+            "http_inflight": 9,
+            "window": 32
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1001,
+              "mean_ms": 11.66,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 20.953
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 21.56,
+              "p50_ms": 22.0,
+              "p90_ms": 22.0,
+              "p99_ms": 22.0,
+              "max_ms": 22.0
+            },
+            "resource": {
+              "count": 1000,
+              "mean_ms": 11.704,
+              "p50_ms": 12.719,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 20.919
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 0.73,
+              "p50_ms": 0.309,
+              "p90_ms": 0.729,
+              "p99_ms": 20.484,
+              "max_ms": 38.558
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 69.023,
+              "p50_ms": 70.716,
+              "p90_ms": 77.788,
+              "p99_ms": 85.567,
+              "max_ms": 93.875
+            }
+          },
+          "consistency": "snapshot_verified",
+          "run_order": 1,
+          "repeat": 0,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 3.07,
+          "process_wall_seconds": 3.3903,
+          "client_requests": {
+            "list": 3,
+            "detail": 1000,
+            "resource": 1000,
+            "total": 2003
+          },
+          "server_requests": {
+            "list": 3,
+            "total": 2003,
+            "detail": 1000,
+            "resource": 1000
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 1,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.631,
+            "max_ms": 12.291
+          },
+          "retries": 1,
+          "bytes_received": 618518,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 44199936,
+          "peaks": {
+            "http_inflight": 9,
+            "window": 32
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1000,
+              "mean_ms": 11.324,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 13.17,
+              "max_ms": 13.17
+            },
+            "list": {
+              "count": 3,
+              "mean_ms": 15.231,
+              "p50_ms": 22.532,
+              "p90_ms": 22.54,
+              "p99_ms": 22.54,
+              "max_ms": 22.54
+            },
+            "resource": {
+              "count": 1000,
+              "mean_ms": 11.667,
+              "p50_ms": 12.719,
+              "p90_ms": 12.719,
+              "p99_ms": 13.467,
+              "max_ms": 13.467
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 5.021,
+              "p50_ms": 0.255,
+              "p90_ms": 0.802,
+              "p99_ms": 183.42,
+              "max_ms": 191.728
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 67.139,
+              "p50_ms": 70.716,
+              "p90_ms": 74.434,
+              "p99_ms": 74.434,
+              "max_ms": 74.434
+            }
+          },
+          "consistency": "snapshot_verified",
+          "run_order": 5,
+          "repeat": 1,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 3.1158,
+          "process_wall_seconds": 3.4333,
+          "client_requests": {
+            "list": 2,
+            "detail": 1000,
+            "resource": 1001,
+            "total": 2003
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2003,
+            "detail": 1000,
+            "resource": 1001
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 1,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.638,
+            "max_ms": 20.984
+          },
+          "retries": 1,
+          "bytes_received": 618518,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 44384256,
+          "peaks": {
+            "http_inflight": 9,
+            "window": 32
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1000,
+              "mean_ms": 11.402,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 14.04
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 22.44,
+              "p50_ms": 22.532,
+              "p90_ms": 23.632,
+              "p99_ms": 23.632,
+              "max_ms": 23.632
+            },
+            "resource": {
+              "count": 1001,
+              "mean_ms": 11.681,
+              "p50_ms": 12.719,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 22.512
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 5.653,
+              "p50_ms": 0.281,
+              "p90_ms": 0.802,
+              "p99_ms": 183.42,
+              "max_ms": 217.219
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 67.425,
+              "p50_ms": 70.716,
+              "p90_ms": 77.788,
+              "p99_ms": 85.567,
+              "max_ms": 91.669
+            }
+          },
+          "consistency": "snapshot_verified",
+          "run_order": 9,
+          "repeat": 2,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "profile": "B1-bounded-parallel",
+      "dataset": {
+        "seed": 1,
+        "records": 1000,
+        "resources": 50,
+        "description_bytes": 200
+      },
+      "simulation": {
+        "latency_ms_per_request": 10.0,
+        "server_max_concurrency": 8,
+        "server_rejects_overload": true
+      },
+      "client": {
+        "concurrency": 16,
+        "window": 64,
+        "page_size": 500,
+        "max_attempts": 4
+      },
+      "cache_state": "none",
+      "reference": {
+        "sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+        "rows": 1000,
+        "compute_seconds": 0.032
+      },
+      "all_runs_valid": false,
+      "summary": {
+        "repeats": 3,
+        "valid_runs": 1,
+        "engine_wall_seconds_median": 6.9868,
+        "engine_wall_seconds_min": 6.9868,
+        "engine_wall_seconds_max": 6.9868,
+        "records_per_second_median": 143.1,
+        "requests_per_record": 2.207,
+        "retries_median": 205,
+        "server_peak_inflight_max": 8,
+        "peak_rss_mib_median": 43.1
+      },
+      "runs": [
+        {
+          "valid": false,
+          "exit_code": 3,
+          "error": "hyperfetch: error: TransientSourceError: detail: HTTP 503 for http://127.0.0.1:60208/api/v1/records/R0000240 (gave up after 1 attempt(s): retry_budget)",
+          "server_requests": {
+            "list": 1,
+            "total": 521,
+            "detail": 288,
+            "resource": 232
+          },
+          "server_rejected": 64,
+          "run_order": 2,
+          "repeat": 0
+        },
+        {
+          "exit_code": 0,
+          "engine_wall_seconds": 6.9868,
+          "process_wall_seconds": 7.2839,
+          "client_requests": {
+            "list": 2,
+            "detail": 1174,
+            "resource": 1031,
+            "total": 2207
+          },
+          "server_requests": {
+            "list": 2,
+            "total": 2207,
+            "detail": 1174,
+            "resource": 1031
+          },
+          "server_peak_inflight": 8,
+          "server_rejected": 205,
+          "server_injected_delay": {
+            "configured_ms": 10.0,
+            "count": 2002,
+            "mean_ms": 10.777,
+            "max_ms": 20.203
+          },
+          "retries": 205,
+          "bytes_received": 623210,
+          "output_bytes": 298904,
+          "output_sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+          "output_rows": 1000,
+          "peak_rss_bytes": 45182976,
+          "peaks": {
+            "http_inflight": 17,
+            "window": 64
+          },
+          "latency_ms": {
+            "detail": {
+              "count": 1174,
+              "mean_ms": 10.099,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 15.39,
+              "max_ms": 21.392
+            },
+            "list": {
+              "count": 2,
+              "mean_ms": 21.665,
+              "p50_ms": 22.532,
+              "p90_ms": 22.777,
+              "p99_ms": 22.777,
+              "max_ms": 22.777
+            },
+            "resource": {
+              "count": 1031,
+              "mean_ms": 11.355,
+              "p50_ms": 11.563,
+              "p90_ms": 12.719,
+              "p99_ms": 13.991,
+              "max_ms": 14.675
+            }
+          },
+          "timings_ms": {
+            "reorder_wait": {
+              "count": 1000,
+              "mean_ms": 318.734,
+              "p50_ms": 295.4,
+              "p90_ms": 633.215,
+              "p99_ms": 766.191,
+              "max_ms": 770.852
+            },
+            "scheduler_wait": {
+              "count": 1000,
+              "mean_ms": 58.108,
+              "p50_ms": 48.3,
+              "p90_ms": 137.806,
+              "p99_ms": 151.587,
+              "max_ms": 161.517
+            }
+          },
+          "consistency": "snapshot_verified",
+          "run_order": 6,
+          "repeat": 1,
+          "output_matches_reference": true,
+          "requests_reconciled": true,
+          "valid": true
+        },
+        {
+          "valid": false,
+          "exit_code": 3,
+          "error": "hyperfetch: error: TransientSourceError: detail: HTTP 503 for http://127.0.0.1:60208/api/v1/records/R0000469 (gave up after 1 attempt(s): retry_budget)",
+          "server_requests": {
+            "list": 2,
+            "total": 1031,
+            "detail": 557,
+            "resource": 472
+          },
+          "server_rejected": 116,
+          "run_order": 10,
+          "repeat": 2
+        }
+      ]
+    },
+    {
+      "profile": "B1-bounded-parallel",
+      "dataset": {
+        "seed": 1,
+        "records": 1000,
+        "resources": 50,
+        "description_bytes": 200
+      },
+      "simulation": {
+        "latency_ms_per_request": 10.0,
+        "server_max_concurrency": 8,
+        "server_rejects_overload": true
+      },
+      "client": {
+        "concurrency": 64,
+        "window": 256,
+        "page_size": 500,
+        "max_attempts": 4
+      },
+      "cache_state": "none",
+      "reference": {
+        "sha256": "62e7fde765e8392acea5738fe4589f10ca387f9b8f46b89c690ff1765d486caa",
+        "rows": 1000,
+        "compute_seconds": 0.032
+      },
+      "all_runs_valid": false,
+      "summary": {
+        "repeats": 3,
+        "valid_runs": 0
+      },
+      "runs": [
+        {
+          "valid": false,
+          "exit_code": 3,
+          "error": "hyperfetch: error: TransientSourceError: detail: HTTP 503 for http://127.0.0.1:60208/api/v1/records/R0000026 (gave up after 1 attempt(s): retry_budget)",
+          "server_requests": {
+            "list": 1,
+            "total": 75,
+            "detail": 73,
+            "resource": 1
+          },
+          "server_rejected": 65,
+          "run_order": 3,
+          "repeat": 0
+        },
+        {
+          "valid": false,
+          "exit_code": 3,
+          "error": "hyperfetch: error: TransientSourceError: detail: HTTP 503 for http://127.0.0.1:60208/api/v1/records/R0000026 (gave up after 1 attempt(s): retry_budget)",
+          "server_requests": {
+            "list": 1,
+            "total": 84,
+            "detail": 82,
+            "resource": 1
+          },
+          "server_rejected": 74,
+          "run_order": 7,
+          "repeat": 1
+        },
+        {
+          "valid": false,
+          "exit_code": 3,
+          "error": "hyperfetch: error: TransientSourceError: detail: HTTP 503 for http://127.0.0.1:60208/api/v1/records/R0000026 (gave up after 1 attempt(s): retry_budget)",
+          "server_requests": {
+            "list": 1,
+            "total": 83,
+            "detail": 81,
+            "resource": 1
+          },
+          "server_rejected": 73,
+          "run_order": 11,
+          "repeat": 2
+        }
+      ]
+    }
+  ]
+}

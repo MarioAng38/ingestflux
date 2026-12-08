@@ -1,0 +1,40 @@
+# Prepared in Phase 1; has NEVER run on GitHub. Do not treat it as passing until a hosted run is green.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4  # TODO before release: pin to a full commit SHA
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5  # TODO before release: pin to a full commit SHA
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check src tests benchmarks
+      - run: ruff format --check src tests
+      - run: mypy
+      - run: pytest -q
+      - name: Benchmark smoke (small, correctness-gated)
+        run: python benchmarks/run.py --records 200 --concurrency 1 8 --repeats 1 --output bench-smoke.json
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e . pip-audit
+      - run: pip-audit --skip-editable
