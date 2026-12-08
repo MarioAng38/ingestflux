@@ -1,4 +1,4 @@
-# Prepared in Phase 1; has NEVER run on GitHub. Do not treat it as passing until a hosted run is green.
+# Lint, type-check, test and benchmark smoke on Ubuntu/Windows x Python 3.11-3.15, plus pip-audit.
 name: ci
 on:
   push:

@@ -181,4 +181,5 @@ found by the benchmarks themselves; see
   be verified only against synthetic fixtures unless an authorized server becomes available.
 - Duplicate detection keeps every record id in memory, so memory grows with dataset size
   ([BENCHMARKS](docs/BENCHMARKS.md)).
-- Tested locally on Windows with Python 3.13 and 3.14. The CI workflow exists but has never run.
+- Hosted CI (GitHub Actions) passed on Ubuntu and Windows for Python 3.11–3.15 on 2026-12-08
+  (first run, before any later changes; check the Actions tab for the current state).

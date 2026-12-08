@@ -20,8 +20,8 @@ default.
 - [ ] `benchmarks/results/` contains only results produced by this code.
 
 ## Quality gates
-- [ ] Hosted CI green on Linux and Windows for 3.11–3.15. (The workflow is written but **has never
-      run**; local results do not count as CI results.)
+- [x] Hosted CI green on Linux and Windows for 3.11–3.15: first run 48009281314 on 2026-12-08,
+      all 10 test jobs and the audit job passed.
 - [ ] README numbers match `benchmarks/results/*.json`.
 - [ ] Acceptance-gate table re-evaluated with behavioural evidence.
 
