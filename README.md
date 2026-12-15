@@ -5,7 +5,6 @@
 > Status: **Phase 4 of 8: incremental (warm) exports, parallel pagination, concurrency
 > discovery.** The GitHub and IBM ETM adapters are designed but **not implemented yet** (see
 > [docs/ROADMAP.md](docs/ROADMAP.md)).
-> Not licensed and not published.
 
 IngestFlux exports every record from a paginated API into a CSV file and publishes it atomically.
 If the data is incomplete, inconsistent or the run crashes, the previous valid export stays in
