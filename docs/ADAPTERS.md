@@ -65,7 +65,7 @@ the phases that test them.
 
 ## Feasibility of the external adapters (Phase 5)
 
-Research notes with source URLs are in [research/2026-12-04-public-docs.md](research/2026-12-04-public-docs.md).
+The public documentation consulted is listed, with URLs, in [SOURCES.md](SOURCES.md).
 
 ### GitHub REST: proposed first workflow
 **Export the issues of one public repository** (`GET /repos/{owner}/{repo}/issues?state=all&per_page=100`).

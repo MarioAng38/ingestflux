@@ -22,8 +22,9 @@
   asked for publication; the repository was then initialised, committed and pushed to GitHub as
   a single initial commit. That commit does not reflect the development history.
 - **Name:** developed under the working name *Hyperfetch*, then renamed to *IngestFlux* before
-  publishing because `hyperfetch` is taken on PyPI. Raw benchmark files and the research notes
-  keep the old name as recorded.
+  publishing because `hyperfetch` is taken on PyPI. Raw benchmark files keep the old name as
+  recorded. Research notes that quoted third-party documentation verbatim were removed from the
+  repository; the sources stay listed by URL in SOURCES.md.
 
 ## Test fixtures and data
 

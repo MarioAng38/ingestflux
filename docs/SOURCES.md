@@ -2,7 +2,7 @@
 
 ## Public documentation consulted (2026-12-04)
 
-Full notes, with a URL for every claim: [research/2026-12-04-public-docs.md](research/2026-12-04-public-docs.md).
+Facts are summarised in our own words in the ADRs and ADAPTERS.md; follow the URLs for the originals.
 
 | Topic | Source | Used for |
 |---|---|---|
