@@ -43,10 +43,7 @@
    `ingestflux-sim`, environment prefix `INGESTFLUX_`. When checked, the name was free on PyPI,
    on npm and as a GitHub repository name, and returned no web results. That is not a trademark
    search.
-2. **License.** Not applied. Brief comparison: *MIT* is shortest and most familiar. *Apache-2.0*
-   adds an explicit patent grant and NOTICE handling, which suits infrastructure that companies may
-   embed. Both are compatible with the dependency closure. Recommendation: Apache-2.0, pending your
-   decision and the IP review.
+2. **License. Resolved on 2026-12-15:** Apache-2.0, copyright MarioAng38 (LICENSE, NOTICE).
 3. **RQM live verification.** Requires an environment you are authorized to use. Without one,
    the adapter stops at verification level 3.
 4. **Output path convenience.** (unchanged) Consumers resolve `CURRENT`. Is a stable `latest.csv` copy wanted?

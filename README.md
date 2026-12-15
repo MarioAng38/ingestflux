@@ -183,3 +183,8 @@ found by the benchmarks themselves; see
   ([BENCHMARKS](docs/BENCHMARKS.md)).
 - Hosted CI (GitHub Actions) passed on Ubuntu and Windows for Python 3.11–3.15 on 2026-12-08
   (first run, before any later changes; check the Actions tab for the current state).
+
+## License
+
+Copyright 2026 MarioAng38. Licensed under the [Apache License, Version 2.0](LICENSE); see
+also [NOTICE](NOTICE).

@@ -1,15 +1,14 @@
 # Release checklist
 
 Publication, licensing and pushing are **separate steps that the owner authorizes**. On 2026-12-08
-the owner asked for the project to be published to a public GitHub repository. Licensing has not
-been requested, so the repository is public **without a license**: all rights reserved by
-default.
+the owner asked for the project to be published to a public GitHub repository. On 2026-12-15 the
+owner chose the Apache License 2.0 (copyright holder: MarioAng38).
 
 ## Legal and provenance (blocking)
 - [ ] Review employment and contractor agreements (IP assignment, moonlighting, confidentiality clauses) for
       applicability to this project; obtain written clearance if required.
 - [ ] Confirm that PROVENANCE.md is accurate and complete.
-- [ ] Choose and add a license (MIT or Apache-2.0; see ROADMAP.md) and add license metadata to `pyproject.toml`.
+- [x] License: Apache-2.0 (owner decision 2026-12-15). LICENSE holds the verbatim official text; NOTICE and `pyproject.toml` (`license`, `license-files`) are set.
 - [x] Rename the distribution: `hyperfetch` was taken on PyPI, so the project is now IngestFlux / `ingestflux`. PyPI, npm and GitHub were checked on 2026-12-08; no trademark search was done.
 - [ ] Remove the `Private :: Do Not Upload` classifier only when a release is intended.
 
